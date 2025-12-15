@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 60%;
+            margin: auto;
+            padding-top: 40px;
+        }
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+        .msg {
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+    </style>
+</head>
+<body>
+
+    <h1>📝 Task List</h1>
+    <p>Pending tasks: <strong>{{ pending_count }}</strong></p>
+    <p>Today: {{ today }}</p>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <a href="{% url 'add_task' %}">➕ Add New Task</a>
+
+    <hr>
+
+    {% if tasks %}
+        <ul>
+            {% for task in tasks %}
+                <li class="{% if task.completed %}completed{% endif %}">
+                    <strong>{{ task.title }}</strong>
+                    — Due: {{ task.due_date }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tasks found.</p>
+    {% endif %}
+
+</body>
+</html>
